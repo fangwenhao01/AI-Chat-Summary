@@ -1,5 +1,5 @@
 /**
- * Chat Memo 后台脚本
+ * AI Chat Summary 后台脚本
  * 作为扩展的核心部分，负责数据库操作和消息处理
  */
 
@@ -732,7 +732,7 @@ async function exportAsSeparateFiles(conversations, metadata) {
  * 生成合并导出内容（纯文本格式）
  */
 function generateMergedExportContent(conversations, metadata) {
-  let content = `# Chat Memo - All Conversations\n`;
+  let content = `# AI Chat Summary - All Conversations\n`;
   content += `Export Time: ${formatDateTimeForDisplay(new Date())}\n`;
   content += `Total Conversations: ${conversations.length}\n`;
   

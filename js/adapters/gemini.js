@@ -1,5 +1,5 @@
 /**
- * Chat Memo - Gemini平台适配器
+ * AI Chat Summary - Gemini平台适配器
  * 继承BasePlatformAdapter，只实现平台特定的逻辑
  */
 

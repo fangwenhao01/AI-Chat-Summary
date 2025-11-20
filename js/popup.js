@@ -1,5 +1,5 @@
 /**
- * Chat Memo 弹出窗口脚本
+ * AI Chat Summary 弹出窗口脚本
  * 负责显示、管理记忆列表与设置
  */
 
@@ -142,8 +142,10 @@ const elements = {
   aiProviderSelect: document.getElementById('ai-provider-select'),
   aiApikeyContainer: document.getElementById('ai-apikey-container'),
   aiApikeyInput: document.getElementById('ai-apikey-input'),
+  saveApikeyBtn: document.getElementById('save-apikey-btn'),
   toggleApikeyVisibility: document.getElementById('toggle-apikey-visibility'),
   testConnectionBtn: document.getElementById('test-connection-btn'),
+  apikeySaveStatus: document.getElementById('apikey-save-status'),
   connectionStatus: document.getElementById('connection-status'),
   aiEndpointInput: document.getElementById('ai-endpoint-input'),
   aiModelSelect: document.getElementById('ai-model-select'),
@@ -273,8 +275,19 @@ function registerEventListeners() {
   if (elements.aiProviderSelect) {
     elements.aiProviderSelect.addEventListener('change', handleAIProviderChange);
   }
+  if (elements.saveApikeyBtn) {
+    elements.saveApikeyBtn.addEventListener('click', handleSaveAPIKey);
+  }
   if (elements.aiApikeyInput) {
-    elements.aiApikeyInput.addEventListener('blur', handleAPIKeyChange);
+    // 监听输入变化，显示/隐藏保存按钮
+    elements.aiApikeyInput.addEventListener('input', handleAPIKeyInput);
+    // 支持回车保存
+    elements.aiApikeyInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        handleSaveAPIKey();
+      }
+    });
   }
   if (elements.toggleApikeyVisibility) {
     elements.toggleApikeyVisibility.addEventListener('click', toggleAPIKeyVisibility);
@@ -283,7 +296,7 @@ function registerEventListeners() {
     elements.testConnectionBtn.addEventListener('click', handleTestConnection);
   }
   if (elements.aiEndpointInput) {
-    elements.aiEndpointInput.addEventListener('blur', handleEndpointChange);
+    elements.aiEndpointInput.addEventListener('change', handleEndpointChange);
   }
   if (elements.aiModelSelect) {
     elements.aiModelSelect.addEventListener('change', handleModelChange);
@@ -3876,13 +3889,19 @@ async function updateAISummaryPageStatus() {
   }
   
   // 显示/隐藏配置项
+  // 修改逻辑：AI服务商和API Key始终显示，让用户可以先配置
+  // 只有模式、范围、统计和操作按钮在启用后才显示
   const shouldShowConfig = status.isEnabled;
+  
+  // AI服务商和API Key始终显示，不管开关状态
   if (elements.aiProviderContainer) {
-    elements.aiProviderContainer.classList.toggle('hidden', !shouldShowConfig);
+    elements.aiProviderContainer.classList.remove('hidden');
   }
   if (elements.aiApikeyContainer) {
-    elements.aiApikeyContainer.classList.toggle('hidden', !shouldShowConfig);
+    elements.aiApikeyContainer.classList.remove('hidden');
   }
+  
+  // 只有这些高级配置在启用后才显示
   if (elements.aiModeContainer) {
     elements.aiModeContainer.classList.toggle('hidden', !shouldShowConfig);
   }
@@ -3940,21 +3959,21 @@ async function handleAIEnabledChange(e) {
   try {
     // 检查是否配置了API Key
     if (enabled && !aiSummaryManager.provider) {
-      showToast('请先配置AI服务商和API Key', 'warning');
+      showToast('请先配置AI服务商和API Key，然后点击"保存"按钮', 'warning');
       e.target.checked = false;
       return;
     }
     
     // 检查文件同步是否启用
     if (enabled && !fileSyncManager?.directoryHandle) {
-      showToast('请先启用文件同步功能', 'warning');
+      showToast('请先在"文件同步"标签页启用文件同步功能', 'warning');
       e.target.checked = false;
       return;
     }
     
     await aiSummaryManager.setEnabled(enabled);
     updateAISummaryPageStatus();
-    showToast(enabled ? 'AI整理已启用' : 'AI整理已禁用', 'success');
+    showToast(enabled ? 'AI定时整理已启用' : 'AI定时整理已禁用', 'success');
   } catch (error) {
     console.error('设置AI整理状态失败', error);
     e.target.checked = !enabled;
@@ -3971,10 +3990,104 @@ async function handleAIProviderChange(e) {
   
   // 更新可用模型列表
   updateAvailableModels(provider);
+  
+  // 只保存提供商类型，不需要API Key也可以保存
+  try {
+    // 使用saveConfig保存提供商类型
+    if (aiSummaryManager) {
+      aiSummaryManager.providerType = provider;
+      await aiSummaryManager.saveConfig({ providerType: provider });
+      console.log('AI-Chat-Summary: 提供商类型已保存');
+    }
+  } catch (error) {
+    console.error('保存AI提供商失败', error);
+  }
 }
 
 /**
- * 处理API Key变化
+ * 处理API Key输入变化 - 用于显示/隐藏保存按钮提示
+ */
+function handleAPIKeyInput(e) {
+  const apiKey = e.target.value.trim();
+  const saveBtn = elements.saveApikeyBtn;
+  
+  if (saveBtn) {
+    // 如果有输入内容，高亮保存按钮
+    if (apiKey) {
+      saveBtn.classList.remove('bg-green-500', 'hover:bg-green-600');
+      saveBtn.classList.add('bg-green-600', 'hover:bg-green-700', 'ring-2', 'ring-green-300');
+    } else {
+      saveBtn.classList.remove('bg-green-600', 'hover:bg-green-700', 'ring-2', 'ring-green-300');
+      saveBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+    }
+  }
+  
+  // 隐藏之前的状态提示
+  if (elements.apikeySaveStatus) {
+    elements.apikeySaveStatus.classList.add('hidden');
+  }
+}
+
+/**
+ * 处理保存API Key
+ */
+async function handleSaveAPIKey() {
+  const apiKey = elements.aiApikeyInput.value.trim();
+  const provider = elements.aiProviderSelect.value;
+  const saveBtn = elements.saveApikeyBtn;
+  
+  if (!apiKey) {
+    showToast('请输入API Key', 'warning');
+    return;
+  }
+  
+  // 显示保存中状态
+  const originalText = saveBtn.innerHTML;
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i><span>保存中</span>';
+  
+  try {
+    await aiSummaryManager.setProvider(provider, apiKey);
+    
+    // 保存成功后，清空输入框值，但显示"已保存"占位符
+    elements.aiApikeyInput.value = '';
+    elements.aiApikeyInput.placeholder = 'sk-••••••••••••••••（已保存）';
+    
+    // 恢复按钮样式
+    saveBtn.classList.remove('bg-green-600', 'hover:bg-green-700', 'ring-2', 'ring-green-300');
+    saveBtn.classList.add('bg-green-500', 'hover:bg-green-600');
+    
+    // 显示成功状态
+    showSaveStatus(elements.apikeySaveStatus, true, 'API Key已保存');
+    showToast('API Key已保存', 'success');
+  } catch (error) {
+    console.error('保存API Key失败', error);
+    showSaveStatus(elements.apikeySaveStatus, false, '保存失败: ' + error.message);
+    showToast('保存失败: ' + error.message, 'error');
+  } finally {
+    saveBtn.innerHTML = originalText;
+    saveBtn.disabled = false;
+  }
+}
+
+/**
+ * 显示保存状态提示
+ */
+function showSaveStatus(element, success, message) {
+  if (!element) return;
+  
+  element.classList.remove('hidden', 'text-green-600', 'text-red-600');
+  element.classList.add(success ? 'text-green-600' : 'text-red-600');
+  element.innerHTML = `<i class="fas fa-${success ? 'check-circle' : 'exclamation-circle'}"></i><span>${message}</span>`;
+  
+  // 3秒后自动隐藏
+  setTimeout(() => {
+    element.classList.add('hidden');
+  }, 3000);
+}
+
+/**
+ * 处理API Key变化（旧版本，保留作为备用）
  */
 async function handleAPIKeyChange(e) {
   const apiKey = e.target.value.trim();
@@ -3985,7 +4098,6 @@ async function handleAPIKeyChange(e) {
     if (e.target.value === '') {
       e.target.placeholder = 'sk-...';
     }
-    return;
   }
   
   try {
@@ -4154,14 +4266,20 @@ async function handleTestConnection() {
     
     // 获取当前配置
     const provider = elements.aiProviderSelect.value;
-    const apiKey = elements.aiApikeyInput.value.trim();
+    let apiKey = elements.aiApikeyInput.value.trim();
     const endpoint = elements.aiEndpointInput.value.trim();
     const model = elements.aiModelSelect.value;
+    
+    // 如果输入框为空，尝试从已保存的配置中获取
+    if (!apiKey && aiSummaryManager && aiSummaryManager.provider) {
+      console.log('AI-Chat-Summary: 使用已保存的API Key进行测试');
+      apiKey = aiSummaryManager.provider.apiKey;
+    }
     
     console.log('AI-Chat-Summary: 测试配置 -', {
       provider,
       hasApiKey: !!apiKey,
-      apiKeyLength: apiKey.length,
+      apiKeySource: elements.aiApikeyInput.value.trim() ? '输入框' : '已保存',
       endpoint: endpoint || '使用默认',
       model: model || '使用默认'
     });
@@ -4286,6 +4404,7 @@ async function handleEndpointChange() {
     console.log('AI-Chat-Summary: 更新Endpoint配置', endpoint || '使用默认');
     aiSummaryManager.endpoint = endpoint;
     await aiSummaryManager.saveConfig({ endpoint });
+    showToast('Endpoint已保存', 'success');
   }
 }
 
@@ -4301,6 +4420,7 @@ async function handleModelChange() {
     aiSummaryManager.model = model;
     aiSummaryManager.provider.model = model;
     await aiSummaryManager.saveConfig({ model });
+    showToast('模型已保存', 'success');
   }
 }
 
@@ -4334,6 +4454,7 @@ async function handleTemperatureChange() {
     aiSummaryManager.temperature = temperature;
     aiSummaryManager.provider.temperature = temperature;
     await aiSummaryManager.saveConfig({ temperature });
+    showToast('Temperature已保存', 'success');
   }
 }
 
@@ -4348,6 +4469,7 @@ async function handleMaxTokensChange() {
     aiSummaryManager.maxTokens = maxTokens;
     aiSummaryManager.provider.maxTokens = maxTokens;
     await aiSummaryManager.saveConfig({ maxTokens });
+    showToast('Max Tokens已保存', 'success');
   }
 }
 

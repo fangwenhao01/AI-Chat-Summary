@@ -138,7 +138,7 @@
       "message": "帮助用户自动保存 ChatGPT、Gemini、Claude 等 AI 平台聊天记录"
    },
    "extensionName": {
-      "message": "Chat Memo｜自动保存 ChatGPT、Gemini、Claude 等 AI 平台聊天记录"
+      "message": "AI Chat Summary｜自动保存 ChatGPT、Gemini、Claude 等 AI 平台聊天记录"
    },
    "filter": {
       "message": "筛选"
@@ -333,7 +333,7 @@
       "message": "AI配置"
    },
    "enableAISummary": {
-      "message": "启用AI整理"
+      "message": "启用AI定时整理"
    },
    "aiDescription": {
       "message": "定时使用AI整理和总结对话记录"

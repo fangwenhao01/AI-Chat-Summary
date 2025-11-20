@@ -1152,7 +1152,7 @@
           <!-- 启用开关 -->
           <div class="flex items-center justify-between">
             <div>
-              <label class="text-sm font-medium text-gray-700" data-i18n="enableAISummary">启用AI整理</label>
+              <label class="text-sm font-medium text-gray-700" data-i18n="enableAISummary">启用AI定时整理</label>
               <p class="text-xs text-gray-500 mt-1" data-i18n="aiDescription">定时使用AI整理和总结对话记录</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
@@ -1188,6 +1188,10 @@
                   <i class="fas fa-eye text-xs"></i>
                 </button>
               </div>
+              <button id="save-apikey-btn" class="px-4 py-2 bg-green-500 text-white rounded-md text-xs font-medium hover:bg-green-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-1" title="保存API Key">
+                <i class="fas fa-save text-xs"></i>
+                <span>保存</span>
+              </button>
               <button id="test-connection-btn" class="px-4 py-2 bg-blue-500 text-white rounded-md text-xs font-medium hover:bg-blue-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-1" title="测试连接">
                 <i class="fas fa-plug text-xs"></i>
                 <span>测试</span>
@@ -1197,6 +1201,9 @@
               <p class="text-xs text-gray-500">
                 <i class="fas fa-lock mr-1"></i><span data-i18n="apiKeySecure">API Key将被加密存储</span>
               </p>
+              <div id="apikey-save-status" class="hidden text-xs flex items-center gap-1">
+                <!-- 保存状态将通过JS动态添加 -->
+              </div>
               <div id="connection-status" class="hidden text-xs flex items-center gap-1">
                 <!-- 状态将通过JS动态添加 -->
               </div>

@@ -1,5 +1,5 @@
 /**
- * Chat Memo - 豆包平台适配器
+ * AI Chat Summary - 豆包平台适配器
  * 继承BasePlatformAdapter，只实现平台特定的逻辑
  */
 

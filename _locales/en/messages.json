@@ -138,7 +138,7 @@
       "message": "Automatically save AI chat history from ChatGPT, Gemini, Claude, and more AI chat platforms"
    },
    "extensionName": {
-      "message": "Chat Memo | Auto-save AI Chats from ChatGPT, Gemini, Claude +"
+      "message": "AI Chat Summary | Auto-save AI Chats from ChatGPT, Gemini, Claude +"
    },
    "filter": {
       "message": "Filter"
@@ -333,7 +333,7 @@
       "message": "AI Configuration"
    },
    "enableAISummary": {
-      "message": "Enable AI Summary"
+      "message": "Enable AI Scheduled Summary"
    },
    "aiDescription": {
       "message": "Automatically organize and summarize conversation records using AI"

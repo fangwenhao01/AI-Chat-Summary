@@ -1,5 +1,5 @@
 /**
- * Chat Memo - Claude平台适配器（只获取非折叠结构里的正式回复）
+ * AI Chat Summary - Claude平台适配器（只获取非折叠结构里的正式回复）
  * 继承BasePlatformAdapter，只实现平台特定的逻辑
  */
 
