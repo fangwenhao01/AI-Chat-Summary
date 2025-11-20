@@ -1,0 +1,59 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "icons/logo_128.png",
+         "16": "icons/logo_16.png",
+         "48": "icons/logo_48.png"
+      }
+   },
+   "author": "fangwenhao & 方文浩",
+   "background": {
+      "service_worker": "js/background.js"
+   },
+   "content_scripts": [ {
+      "css": [ "css/content.css" ],
+      "js": [ "js/content_common.js", "js/core/compatibility.js", "js/core/storage-manager.js", "js/core/base.js", "js/adapters/deepseek.js" ],
+      "matches": [ "https://chat.deepseek.com/*" ]
+   }, {
+      "css": [ "css/content.css" ],
+      "js": [ "js/content_common.js", "js/core/compatibility.js", "js/core/storage-manager.js", "js/core/base.js", "js/adapters/chatgpt.js" ],
+      "matches": [ "https://chatgpt.com/*", "https://chat.openai.com/*" ]
+   }, {
+      "css": [ "css/content.css" ],
+      "js": [ "js/content_common.js", "js/core/compatibility.js", "js/core/storage-manager.js", "js/core/base.js", "js/adapters/gemini.js" ],
+      "matches": [ "https://gemini.google.com/*" ]
+   }, {
+      "css": [ "css/content.css" ],
+      "js": [ "js/content_common.js", "js/core/compatibility.js", "js/core/storage-manager.js", "js/core/base.js", "js/adapters/yuanbao.js" ],
+      "matches": [ "https://yuanbao.tencent.com/*" ]
+   }, {
+      "css": [ "css/content.css" ],
+      "js": [ "js/content_common.js", "js/core/compatibility.js", "js/core/storage-manager.js", "js/core/base.js", "js/adapters/doubao.js" ],
+      "matches": [ "https://www.doubao.com/*" ]
+   }, {
+      "css": [ "css/content.css" ],
+      "js": [ "js/content_common.js", "js/core/compatibility.js", "js/core/storage-manager.js", "js/core/base.js", "js/adapters/claude.js" ],
+      "matches": [ "https://claude.ai/*" ]
+   } ],
+   "default_locale": "en",
+   "description": "__MSG_extensionDescription__",
+   "host_permissions": [ "https://chat.deepseek.com/*", "https://chatgpt.com/*", "https://chat.openai.com/*", "https://gemini.google.com/*", "https://yuanbao.tencent.com/*", "https://www.doubao.com/*", "https://claude.ai/*", "https://aistudio.google.com/*" ],
+   "icons": {
+      "128": "icons/logo_128.png",
+      "16": "icons/logo_16.png",
+      "48": "icons/logo_48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjAt5kR3fIGck+OvynW+MeEyBFZD4uokKM/LCJpkm5khDFOEMbKrSnffd8RqGWdtVuM/RyXlieEdr94w6WiL80r9RWVDVt0YT1dYjErRDQvQrzE0wrSaDSg0TZqKS33K4BEcQuibHyP+t8y0ZeELiCsKNFndesUnHO+K71kX/N64PIzyLiTQ3lzsxtdudyJymKzRf3IGtfB2XSOHGJ/MqO2Q49vyqQG2+4g9JCiN3dRNbsKCmGiqjVtLqbx7Jc3hqvkhrukPOwVRvbnURgtplPpwfd+siQlVRf6xNI7jsppN/WNR3QYqGc5eBp2yamufY/pnpNSB6mJBwgDn3AMDnMQIDAQAB",
+   "manifest_version": 3,
+   "name": "__MSG_extensionName__",
+   "permissions": [ "storage", "tabs", "downloads", "sidePanel", "alarms" ],
+   "side_panel": {
+      "default_path": "html/popup.html"
+   },
+   "update_url": "https://edge.microsoft.com/extensionwebstorebase/v1/crx",
+   "version": "1.1.1",
+   "web_accessible_resources": [ {
+      "matches": [ "\u003Call_urls>" ],
+      "resources": [ "lib/*", "icons/*", "html/folder-auth.html", "js/folder-auth.js" ]
+   } ]
+}

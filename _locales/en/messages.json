@@ -1,0 +1,437 @@
+{
+   "about": {
+      "message": "About"
+   },
+   "ai": {
+      "message": "AI"
+   },
+   "applyFilter": {
+      "message": "Filter"
+   },
+   "author": {
+      "message": "Author"
+   },
+   "autoSaveConversations": {
+      "message": "Auto-save Conversations"
+   },
+   "autoSaveDescription": {
+      "message": "Automatically save conversation records on supported AI chat pages"
+   },
+   "autoSaving": {
+      "message": "Auto-saving"
+   },
+   "basicSettings": {
+      "message": "Basic Settings"
+   },
+   "calculating": {
+      "message": "Calculating..."
+   },
+   "cancel": {
+      "message": "Cancel"
+   },
+   "cancelButton": {
+      "message": "Cancel"
+   },
+   "cancelMultiSelectMode": {
+      "message": "Cancel multi-select mode"
+   },
+   "clearData": {
+      "message": "Clear Data"
+   },
+   "clearDataWarning": {
+      "message": "This operation will permanently delete all saved conversation records and cannot be undone."
+   },
+   "clearDate": {
+      "message": "Clear Date"
+   },
+   "clearFailed": {
+      "message": "Clear failed"
+   },
+   "clearFilter": {
+      "message": "Clear Filter"
+   },
+   "clearSearch": {
+      "message": "Clear search"
+   },
+   "clearSuccess": {
+      "message": "Clear successful"
+   },
+   "clearing": {
+      "message": "Clearing..."
+   },
+   "clickToOpenManager": {
+      "message": "Click to open memory manager, drag to adjust position"
+   },
+   "confirmClear": {
+      "message": "Confirm Clear"
+   },
+   "confirmClearAllData": {
+      "message": "Confirm clear all data?"
+   },
+   "confirmDelete": {
+      "message": "Confirm Delete"
+   },
+   "contactUs": {
+      "message": "Contact Us"
+   },
+   "copyConversation": {
+      "message": "Copy Conversation"
+   },
+   "copySuccess": {
+      "message": "Copy successful"
+   },
+   "dateRange": {
+      "message": "Date Range"
+   },
+   "delete": {
+      "message": "Delete"
+   },
+   "deleteConfirmMessage": {
+      "message": "Are you sure you want to delete this conversation memory? This action cannot be undone."
+   },
+   "editConversationTitle": {
+      "message": "Edit Conversation Title"
+   },
+   "endDate": {
+      "message": "End Date"
+   },
+   "export": {
+      "message": "Export"
+   },
+   "exportData": {
+      "message": "Export Data"
+   },
+   "exportFailed": {
+      "message": "Export failed"
+   },
+   "exportFilterResults": {
+      "message": "Export filter results"
+   },
+   "exportMerged": {
+      "message": "Export Merged"
+   },
+   "exportMergedDocument": {
+      "message": "Merge into One Document"
+   },
+   "exportMultipleFiles": {
+      "message": "Export Multiple Files"
+   },
+   "exportSelected": {
+      "message": "Export selected ({count})"
+   },
+   "exportSelectedTitle": {
+      "message": "Export {count} selected conversations"
+   },
+   "exportSeparate": {
+      "message": "Export Separately"
+   },
+   "exportSuccess": {
+      "message": "Export successful"
+   },
+   "exporting": {
+      "message": "Exporting..."
+   },
+   "extensionContextInvalid": {
+      "message": "Extension context is invalid, please refresh the page"
+   },
+   "extensionDescription": {
+      "message": "Automatically save AI chat history from ChatGPT, Gemini, Claude, and more AI chat platforms"
+   },
+   "extensionName": {
+      "message": "Chat Memo | Auto-save AI Chats from ChatGPT, Gemini, Claude +"
+   },
+   "filter": {
+      "message": "Filter"
+   },
+   "foundItems": {
+      "message": "Found {count} items"
+   },
+   "hoursAgo": {
+      "message": " hours ago"
+   },
+   "inputNewTitle": {
+      "message": "Enter new title"
+   },
+   "justNow": {
+      "message": "Just now"
+   },
+   "lastMonth": {
+      "message": "Last Month"
+   },
+   "lastWeek": {
+      "message": "Last Week"
+   },
+   "loadingMemories": {
+      "message": "Loading memories..."
+   },
+   "manualSave": {
+      "message": "Manual Save"
+   },
+   "memories": {
+      "message": "Memories"
+   },
+   "minutesAgo": {
+      "message": " minutes ago"
+   },
+   "moreActions": {
+      "message": "More Actions"
+   },
+   "multiSelect": {
+      "message": "Multi-select"
+   },
+   "multiSelectMode": {
+      "message": "Multi-select mode"
+   },
+   "noContent": {
+      "message": "No Content"
+   },
+   "noMemoriesSaved": {
+      "message": "No memories saved yet"
+   },
+   "noTitle": {
+      "message": "Untitled Conversation"
+   },
+   "openOriginalPage": {
+      "message": "Open Original Page"
+   },
+   "platformSource": {
+      "message": "Platform Source"
+   },
+   "productWebsite": {
+      "message": "Official Site"
+   },
+   "refreshPageAfterClear": {
+      "message": "Please refresh the pages after clearing to ensure data synchronization."
+   },
+   "remove": {
+      "message": "Remove"
+   },
+   "save": {
+      "message": "Save"
+   },
+   "saveSuccess": {
+      "message": "Save successful"
+   },
+   "saving": {
+      "message": "Saving..."
+   },
+   "searchNoResults": {
+      "message": "No matching conversations found"
+   },
+   "searchNoResultsHint": {
+      "message": "Try using different keywords"
+   },
+   "searchPlaceholder": {
+      "message": "Search titles and content..."
+   },
+   "selectPlatforms": {
+      "message": "Click to select platforms"
+   },
+   "settings": {
+      "message": "Settings"
+   },
+   "sidebarOpenRequested": {
+      "message": "Sidebar open request sent"
+   },
+   "startDate": {
+      "message": "Start Date"
+   },
+   "storageManagement": {
+      "message": "Storage Management"
+   },
+   "supportedPlatforms": {
+      "message": "Supported Platforms"
+   },
+   "thinkingProcess": {
+      "message": "Thinking Process"
+   },
+   "todayNew": {
+      "message": "Today's New"
+   },
+   "totalConversations": {
+      "message": "Total Conversations"
+   },
+   "usedStorage": {
+      "message": "Used Storage"
+   },
+   "user": {
+      "message": "User"
+   },
+   "version": {
+      "message": "Version"
+   },
+   "visitSupportedPages": {
+      "message": "Visit supported AI chat pages to start recording conversations"
+   },
+   "realtimeSync": {
+      "message": "Realtime Sync"
+   },
+   "aiSummary": {
+      "message": "AI Summary"
+   },
+   "syncStatus": {
+      "message": "Sync Status"
+   },
+   "syncManualMode": {
+      "message": "Manual Sync Mode"
+   },
+   "syncManualModeDesc": {
+      "message": "Click the button below to sync all conversations to local files. Your folder selection will be remembered."
+   },
+   "folderSelection": {
+      "message": "Folder Settings"
+   },
+   "currentFolder": {
+      "message": "Current Folder"
+   },
+   "folderRememberTip": {
+      "message": "The selected folder will be remembered and used automatically (Edge browser requires re-authorization after extension reload)"
+   },
+   "syncAction": {
+      "message": "Sync Actions"
+   },
+   "syncNowButton": {
+      "message": "Sync All Conversations Now"
+   },
+   "changeFolderButton": {
+      "message": "Change"
+   },
+   "enableRealtimeSync": {
+      "message": "Enable Realtime Sync"
+   },
+   "syncDescription": {
+      "message": "Automatically sync conversation records to local Markdown files"
+   },
+   "savePath": {
+      "message": "Save Path"
+   },
+   "notSelected": {
+      "message": "Not Selected"
+   },
+   "selectFolder": {
+      "message": "Select Folder"
+   },
+   "syncInterval": {
+      "message": "Sync Interval"
+   },
+   "realtime": {
+      "message": "Realtime"
+   },
+   "lastSyncTime": {
+      "message": "Last Sync"
+   },
+   "syncedCount": {
+      "message": "Synced"
+   },
+   "syncNow": {
+      "message": "Sync Now"
+   },
+   "fileOrganization": {
+      "message": "File Organization"
+   },
+   "aiConfiguration": {
+      "message": "AI Configuration"
+   },
+   "enableAISummary": {
+      "message": "Enable AI Summary"
+   },
+   "aiDescription": {
+      "message": "Automatically organize and summarize conversation records using AI"
+   },
+   "aiProvider": {
+      "message": "AI Provider"
+   },
+   "apiKeySecure": {
+      "message": "API Key will be encrypted and stored"
+   },
+   "summaryMode": {
+      "message": "Summary Mode"
+   },
+   "dailyMode": {
+      "message": "Daily Fixed Time"
+   },
+   "intervalMode": {
+      "message": "Fixed Interval"
+   },
+   "hours": {
+      "message": "hours"
+   },
+   "summaryRange": {
+      "message": "Summary Range"
+   },
+   "today": {
+      "message": "Today"
+   },
+   "recent3Days": {
+      "message": "Recent 3 Days"
+   },
+   "lastSummaryTime": {
+      "message": "Last Summary Time"
+   },
+   "estimateCost": {
+      "message": "Estimate Cost"
+   },
+   "summaryNow": {
+      "message": "Summarize Now"
+   },
+   "costEstimate": {
+      "message": "Cost Estimate"
+   },
+   "files": {
+      "message": "Files"
+   },
+   "inputTokens": {
+      "message": "Input Tokens"
+   },
+   "outputTokens": {
+      "message": "Output Tokens"
+   },
+   "estimatedCost": {
+      "message": "Estimated Cost"
+   },
+   "tips": {
+      "message": "Tips"
+   },
+   "folderPermissionTip": {
+      "message": "Click 'Select Folder' button, the browser will show a folder picker dialog. After selection, you need to grant read/write permission, which will be securely saved."
+   },
+   "folderAuthSuccess": {
+      "message": "Folder authorized successfully! You can start syncing now"
+   },
+   "browserNotSupported": {
+      "message": "Your browser doesn't support File System Access API. Please use Chrome 86+ or Edge 86+."
+   },
+   "folderSelectionCancelled": {
+      "message": "Folder selection cancelled"
+   },
+   "folderPermissionDenied": {
+      "message": "Permission denied. Please try again and click 'Allow'"
+   },
+   "pleaseSelectFolderFirst": {
+      "message": "Please click 'Select Folder' button first to authorize"
+   },
+   "edgeBrowserAuthWindowTip": {
+      "message": "Edge browser will open a new window for authorization, please select folder in the popup window"
+   },
+   "authWindowClosedError": {
+      "message": "Authorization window closed"
+   },
+   "authWindowTimeoutError": {
+      "message": "Authorization timeout, please try again"
+   },
+   "authWindowBlockedError": {
+      "message": "Cannot open authorization window, please check browser popup settings"
+   },
+   "syncEnabled": {
+      "message": "Sync enabled"
+   },
+   "syncDisabled": {
+      "message": "Sync disabled"
+   },
+   "operationFailed": {
+      "message": "Operation failed"
+   },
+   "edgeCompatibilityIssue": {
+      "message": "Folder selection failed. Edge browser may have compatibility issues. Please try selecting a folder in a different location (e.g., Desktop, Documents), or use Chrome browser."
+   }
+}

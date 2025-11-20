@@ -1,0 +1,437 @@
+{
+   "about": {
+      "message": "关于"
+   },
+   "ai": {
+      "message": "AI"
+   },
+   "applyFilter": {
+      "message": "筛选"
+   },
+   "author": {
+      "message": "作者"
+   },
+   "autoSaveConversations": {
+      "message": "自动保存对话"
+   },
+   "autoSaveDescription": {
+      "message": "在支持的AI对话页面自动保存对话记录"
+   },
+   "autoSaving": {
+      "message": "自动记忆"
+   },
+   "basicSettings": {
+      "message": "基础设置"
+   },
+   "calculating": {
+      "message": "计算中..."
+   },
+   "cancel": {
+      "message": "取消"
+   },
+   "cancelButton": {
+      "message": "取消"
+   },
+   "cancelMultiSelectMode": {
+      "message": "取消多选模式"
+   },
+   "clearData": {
+      "message": "清空数据"
+   },
+   "clearDataWarning": {
+      "message": "此操作将永久删除所有保存的对话记录，且无法恢复。"
+   },
+   "clearDate": {
+      "message": "清空日期"
+   },
+   "clearFailed": {
+      "message": "清空失败"
+   },
+   "clearFilter": {
+      "message": "清空筛选"
+   },
+   "clearSearch": {
+      "message": "清空搜索"
+   },
+   "clearSuccess": {
+      "message": "清空成功"
+   },
+   "clearing": {
+      "message": "清空中..."
+   },
+   "clickToOpenManager": {
+      "message": "点击打开记忆管理器，拖动调整位置"
+   },
+   "confirmClear": {
+      "message": "确认清空"
+   },
+   "confirmClearAllData": {
+      "message": "确认清空所有数据？"
+   },
+   "confirmDelete": {
+      "message": "确认删除"
+   },
+   "contactUs": {
+      "message": "联系我们"
+   },
+   "copyConversation": {
+      "message": "复制对话"
+   },
+   "copySuccess": {
+      "message": "复制成功"
+   },
+   "dateRange": {
+      "message": "日期范围"
+   },
+   "delete": {
+      "message": "删除"
+   },
+   "deleteConfirmMessage": {
+      "message": "确定要删除这个对话记忆吗？删除后将无法恢复。"
+   },
+   "editConversationTitle": {
+      "message": "修改对话标题"
+   },
+   "endDate": {
+      "message": "结束日期"
+   },
+   "export": {
+      "message": "导出"
+   },
+   "exportData": {
+      "message": "导出数据"
+   },
+   "exportFailed": {
+      "message": "导出失败"
+   },
+   "exportFilterResults": {
+      "message": "导出筛选结果"
+   },
+   "exportMerged": {
+      "message": "合并导出"
+   },
+   "exportMergedDocument": {
+      "message": "合并为一个文档"
+   },
+   "exportMultipleFiles": {
+      "message": "导出多个文件"
+   },
+   "exportSelected": {
+      "message": "导出选中({count})"
+   },
+   "exportSelectedTitle": {
+      "message": "导出{count}条选中的对话"
+   },
+   "exportSeparate": {
+      "message": "分别导出"
+   },
+   "exportSuccess": {
+      "message": "导出成功"
+   },
+   "exporting": {
+      "message": "导出中..."
+   },
+   "extensionContextInvalid": {
+      "message": "扩展上下文已失效，请刷新页面"
+   },
+   "extensionDescription": {
+      "message": "帮助用户自动保存 ChatGPT、Gemini、Claude 等 AI 平台聊天记录"
+   },
+   "extensionName": {
+      "message": "Chat Memo｜自动保存 ChatGPT、Gemini、Claude 等 AI 平台聊天记录"
+   },
+   "filter": {
+      "message": "筛选"
+   },
+   "foundItems": {
+      "message": "找到 {count} 条"
+   },
+   "hoursAgo": {
+      "message": "小时前"
+   },
+   "inputNewTitle": {
+      "message": "输入新标题"
+   },
+   "justNow": {
+      "message": "刚刚"
+   },
+   "lastMonth": {
+      "message": "最近一月"
+   },
+   "lastWeek": {
+      "message": "最近一周"
+   },
+   "loadingMemories": {
+      "message": "加载记忆中..."
+   },
+   "manualSave": {
+      "message": "手动保存"
+   },
+   "memories": {
+      "message": "记忆"
+   },
+   "minutesAgo": {
+      "message": "分钟前"
+   },
+   "moreActions": {
+      "message": "更多操作"
+   },
+   "multiSelect": {
+      "message": "多选"
+   },
+   "multiSelectMode": {
+      "message": "多选模式"
+   },
+   "noContent": {
+      "message": "无内容"
+   },
+   "noMemoriesSaved": {
+      "message": "还没有保存任何记忆"
+   },
+   "noTitle": {
+      "message": "无标题对话"
+   },
+   "openOriginalPage": {
+      "message": "跳转原网页"
+   },
+   "platformSource": {
+      "message": "平台来源"
+   },
+   "productWebsite": {
+      "message": "产品官网"
+   },
+   "refreshPageAfterClear": {
+      "message": "清空完成后，请刷新网页以确保数据同步。"
+   },
+   "remove": {
+      "message": "移除"
+   },
+   "save": {
+      "message": "保存"
+   },
+   "saveSuccess": {
+      "message": "保存成功"
+   },
+   "saving": {
+      "message": "记忆中..."
+   },
+   "searchNoResults": {
+      "message": "未找到匹配的对话"
+   },
+   "searchNoResultsHint": {
+      "message": "尝试使用其他关键词搜索"
+   },
+   "searchPlaceholder": {
+      "message": "搜索对话标题或内容..."
+   },
+   "selectPlatforms": {
+      "message": "点击选择平台"
+   },
+   "settings": {
+      "message": "设置"
+   },
+   "sidebarOpenRequested": {
+      "message": "侧边栏打开请求已发送"
+   },
+   "startDate": {
+      "message": "开始日期"
+   },
+   "storageManagement": {
+      "message": "存储管理"
+   },
+   "supportedPlatforms": {
+      "message": "支持平台"
+   },
+   "thinkingProcess": {
+      "message": "思考过程"
+   },
+   "todayNew": {
+      "message": "今日新增"
+   },
+   "totalConversations": {
+      "message": "总对话数"
+   },
+   "usedStorage": {
+      "message": "已使用存储"
+   },
+   "user": {
+      "message": "用户"
+   },
+   "version": {
+      "message": "版本"
+   },
+   "visitSupportedPages": {
+      "message": "访问支持的 AI 聊天页面开始记录对话"
+   },
+   "realtimeSync": {
+      "message": "实时同步"
+   },
+   "aiSummary": {
+      "message": "AI整理"
+   },
+   "syncStatus": {
+      "message": "同步状态"
+   },
+   "syncManualMode": {
+      "message": "手动同步模式"
+   },
+   "syncManualModeDesc": {
+      "message": "点击下方按钮同步所有对话到本地文件。您选择的文件夹会被记住，下次无需重复选择。"
+   },
+   "folderSelection": {
+      "message": "文件夹设置"
+   },
+   "currentFolder": {
+      "message": "当前文件夹"
+   },
+   "folderRememberTip": {
+      "message": "选择后文件夹会被记住，每次同步会自动使用（Edge浏览器刷新扩展后需要重新授权）"
+   },
+   "syncAction": {
+      "message": "同步操作"
+   },
+   "syncNowButton": {
+      "message": "立即同步所有对话"
+   },
+   "changeFolderButton": {
+      "message": "更改"
+   },
+   "enableRealtimeSync": {
+      "message": "启用实时同步"
+   },
+   "syncDescription": {
+      "message": "自动将对话记录同步到本地Markdown文件"
+   },
+   "savePath": {
+      "message": "保存路径"
+   },
+   "notSelected": {
+      "message": "未选择"
+   },
+   "selectFolder": {
+      "message": "选择文件夹"
+   },
+   "syncInterval": {
+      "message": "同步间隔"
+   },
+   "realtime": {
+      "message": "实时同步"
+   },
+   "lastSyncTime": {
+      "message": "最后同步"
+   },
+   "syncedCount": {
+      "message": "已同步"
+   },
+   "syncNow": {
+      "message": "立即同步"
+   },
+   "fileOrganization": {
+      "message": "文件组织结构"
+   },
+   "aiConfiguration": {
+      "message": "AI配置"
+   },
+   "enableAISummary": {
+      "message": "启用AI整理"
+   },
+   "aiDescription": {
+      "message": "定时使用AI整理和总结对话记录"
+   },
+   "aiProvider": {
+      "message": "AI服务商"
+   },
+   "apiKeySecure": {
+      "message": "API Key将被加密存储"
+   },
+   "summaryMode": {
+      "message": "整理模式"
+   },
+   "dailyMode": {
+      "message": "每天固定时间"
+   },
+   "intervalMode": {
+      "message": "固定间隔"
+   },
+   "hours": {
+      "message": "小时"
+   },
+   "summaryRange": {
+      "message": "整理范围"
+   },
+   "today": {
+      "message": "今天"
+   },
+   "recent3Days": {
+      "message": "最近3天"
+   },
+   "lastSummaryTime": {
+      "message": "最后整理时间"
+   },
+   "estimateCost": {
+      "message": "估算成本"
+   },
+   "summaryNow": {
+      "message": "立即总结"
+   },
+   "costEstimate": {
+      "message": "成本估算"
+   },
+   "files": {
+      "message": "文件数"
+   },
+   "inputTokens": {
+      "message": "输入Tokens"
+   },
+   "outputTokens": {
+      "message": "输出Tokens"
+   },
+   "estimatedCost": {
+      "message": "预估成本"
+   },
+   "tips": {
+      "message": "温馨提示"
+   },
+   "folderPermissionTip": {
+      "message": "点击\"选择文件夹\"按钮，浏览器会弹出文件夹选择对话框。选择后需要授予读写权限，权限将被安全保存。"
+   },
+   "folderAuthSuccess": {
+      "message": "文件夹授权成功！您可以开始同步了"
+   },
+   "browserNotSupported": {
+      "message": "您的浏览器不支持文件系统访问API。请使用Chrome 86+或Edge 86+浏览器。"
+   },
+   "folderSelectionCancelled": {
+      "message": "您取消了文件夹选择"
+   },
+   "folderPermissionDenied": {
+      "message": "权限被拒绝，请重新尝试并点击\"允许\""
+   },
+   "pleaseSelectFolderFirst": {
+      "message": "请先点击\"选择文件夹\"按钮授权"
+   },
+   "edgeBrowserAuthWindowTip": {
+      "message": "Edge浏览器将在新窗口中进行授权，请在弹出窗口中选择文件夹"
+   },
+   "authWindowClosedError": {
+      "message": "授权窗口已关闭"
+   },
+   "authWindowTimeoutError": {
+      "message": "授权超时，请重试"
+   },
+   "authWindowBlockedError": {
+      "message": "无法打开授权窗口，请检查浏览器的弹窗设置"
+   },
+   "syncEnabled": {
+      "message": "同步已启用"
+   },
+   "syncDisabled": {
+      "message": "同步已禁用"
+   },
+   "operationFailed": {
+      "message": "操作失败"
+   },
+   "edgeCompatibilityIssue": {
+      "message": "文件夹选择失败。Edge浏览器可能存在兼容性问题。请尝试选择其他位置的文件夹（如桌面、文档），或使用Chrome浏览器。"
+   }
+}

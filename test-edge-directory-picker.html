@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edge DirectoryPicker 测试</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+    button { padding: 10px 20px; margin: 10px 5px; font-size: 16px; cursor: pointer; }
+    .success { background-color: #4CAF50; color: white; }
+    .error { background-color: #f44336; color: white; }
+    .info { background-color: #2196F3; color: white; }
+    #log { 
+      background: #f5f5f5; 
+      padding: 15px; 
+      border: 1px solid #ddd; 
+      border-radius: 5px;
+      white-space: pre-wrap;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>🔍 Edge DirectoryPicker API 测试工具</h1>
+  
+  <div class="test-section">
+    <h2>测试 1: 基础文件夹选择（无参数）</h2>
+    <button id="test1" class="info">点击测试</button>
+    <p>测试最简单的 showDirectoryPicker() 调用</p>
+  </div>
+
+  <div class="test-section">
+    <h2>测试 2: 带 mode 参数</h2>
+    <button id="test2" class="info">点击测试</button>
+    <p>测试 showDirectoryPicker({ mode: "readwrite" })</p>
+  </div>
+
+  <div class="test-section">
+    <h2>测试 3: 带 startIn 参数</h2>
+    <button id="test3" class="info">点击测试</button>
+    <p>测试 showDirectoryPicker({ mode: "readwrite", startIn: "documents" })</p>
+  </div>
+
+  <div class="test-section">
+    <h2>测试 4: 权限验证流程</h2>
+    <button id="test4" class="info">点击测试</button>
+    <p>测试完整的 queryPermission + requestPermission 流程</p>
+  </div>
+
+  <div class="test-section">
+    <button id="clear" class="error">清空日志</button>
+  </div>
+
+  <h2>📋 测试日志：</h2>
+  <div id="log"></div>
+
+  <script>
+    const logEl = document.getElementById("log");
+    let savedHandle = null;
+
+    const log = (msg, type = 'info') => {
+      const timestamp = new Date().toLocaleTimeString();
+      const prefix = type === 'error' ? '❌' : type === 'success' ? '✅' : 'ℹ️';
+      logEl.textContent += `[${timestamp}] ${prefix} ${msg}\n`;
+      logEl.scrollTop = logEl.scrollHeight;
+    };
+
+    const logError = (msg) => log(msg, 'error');
+    const logSuccess = (msg) => log(msg, 'success');
+
+    // 测试 1: 无参数
+    document.getElementById("test1").addEventListener("click", async () => {
+      log("=== 测试 1 开始 ===");
+      log("调用 showDirectoryPicker() - 无参数");
+      
+      try {
+        const handle = await window.showDirectoryPicker();
+        logSuccess(`成功！文件夹名称: ${handle.name}`);
+        savedHandle = handle;
+        log(`句柄已保存，kind: ${handle.kind}`);
+      } catch (err) {
+        logError(`失败: ${err.name} - ${err.message}`);
+        console.error("详细错误:", err);
+      }
+    });
+
+    // 测试 2: 带 mode 参数
+    document.getElementById("test2").addEventListener("click", async () => {
+      log("=== 测试 2 开始 ===");
+      log('调用 showDirectoryPicker({ mode: "readwrite" })');
+      
+      try {
+        const handle = await window.showDirectoryPicker({ mode: "readwrite" });
+        logSuccess(`成功！文件夹名称: ${handle.name}`);
+        savedHandle = handle;
+      } catch (err) {
+        logError(`失败: ${err.name} - ${err.message}`);
+        console.error("详细错误:", err);
+      }
+    });
+
+    // 测试 3: 带 startIn 参数
+    document.getElementById("test3").addEventListener("click", async () => {
+      log("=== 测试 3 开始 ===");
+      log('调用 showDirectoryPicker({ mode: "readwrite", startIn: "documents" })');
+      
+      try {
+        const handle = await window.showDirectoryPicker({ 
+          mode: "readwrite",
+          startIn: "documents"
+        });
+        logSuccess(`成功！文件夹名称: ${handle.name}`);
+        savedHandle = handle;
+      } catch (err) {
+        logError(`失败: ${err.name} - ${err.message}`);
+        if (err.name === 'AbortError') {
+          log("⚠️ 这是您遇到的错误！让我们尝试不带 startIn 的版本...");
+          
+          // 自动重试无 startIn
+          try {
+            log("重试: showDirectoryPicker({ mode: 'readwrite' })");
+            const handle2 = await window.showDirectoryPicker({ mode: "readwrite" });
+            logSuccess(`重试成功！文件夹名称: ${handle2.name}`);
+            savedHandle = handle2;
+          } catch (err2) {
+            logError(`重试也失败: ${err2.name} - ${err2.message}`);
+          }
+        }
+        console.error("详细错误:", err);
+      }
+    });
+
+    // 测试 4: 权限流程
+    document.getElementById("test4").addEventListener("click", async () => {
+      log("=== 测试 4 开始 ===");
+      
+      if (!savedHandle) {
+        logError("请先运行测试1/2/3以获取文件夹句柄");
+        return;
+      }
+
+      try {
+        log("步骤 1: 查询当前权限状态...");
+        const queryResult = await savedHandle.queryPermission({ mode: "readwrite" });
+        log(`queryPermission 结果: ${queryResult}`);
+
+        if (queryResult === "prompt") {
+          log("步骤 2: 权限状态为 prompt，请求权限...");
+          const requestResult = await savedHandle.requestPermission({ mode: "readwrite" });
+          log(`requestPermission 结果: ${requestResult}`);
+
+          if (requestResult === "granted") {
+            logSuccess("权限已授予！");
+          } else {
+            logError(`权限被拒绝: ${requestResult}`);
+          }
+        } else if (queryResult === "granted") {
+          logSuccess("权限已经授予，无需再次请求");
+        } else {
+          logError(`权限状态异常: ${queryResult}`);
+        }
+
+        // 尝试读取文件夹内容
+        log("步骤 3: 尝试读取文件夹内容...");
+        let count = 0;
+        for await (const entry of savedHandle.values()) {
+          count++;
+          if (count <= 5) {
+            log(`  - ${entry.kind}: ${entry.name}`);
+          }
+        }
+        logSuccess(`成功读取！共 ${count} 个项目`);
+
+      } catch (err) {
+        logError(`权限验证失败: ${err.name} - ${err.message}`);
+        console.error("详细错误:", err);
+      }
+    });
+
+    // 清空日志
+    document.getElementById("clear").addEventListener("click", () => {
+      logEl.textContent = "";
+      log("日志已清空");
+    });
+
+    // 页面加载时的检查
+    window.addEventListener("DOMContentLoaded", () => {
+      log("=== 环境检查 ===");
+      log(`浏览器: ${navigator.userAgent.includes('Edg') ? 'Edge' : 'Other'}`);
+      log(`showDirectoryPicker 支持: ${typeof window.showDirectoryPicker === 'function' ? '✅ 是' : '❌ 否'}`);
+      log(`当前协议: ${window.location.protocol}`);
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
+        logError("警告: File System Access API 只在 HTTPS 或 localhost 下可用！");
+      }
+      log("=== 准备就绪，请开始测试 ===\n");
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Chat-Summary - 文件夹授权</title>
+  <link rel="stylesheet" href="../lib/tailwind.min.css">
+  <link rel="stylesheet" href="../lib/fontawesome/all.min.css">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .auth-card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+    }
+    
+    .icon-container {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 36px;
+    }
+    
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2d3748;
+      margin-bottom: 16px;
+    }
+    
+    .description {
+      color: #718096;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    .btn-primary:disabled {
+      background: #cbd5e0;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .status-message {
+      margin-top: 24px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    
+    .status-message.success {
+      background: #c6f6d5;
+      color: #22543d;
+    }
+    
+    .status-message.error {
+      background: #fed7d7;
+      color: #742a2a;
+    }
+    
+    .status-message.info {
+      background: #bee3f8;
+      color: #2c5282;
+    }
+    
+    .loading-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #ffffff;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .tips {
+      margin-top: 24px;
+      padding: 16px;
+      background: #f7fafc;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 13px;
+      color: #4a5568;
+    }
+    
+    .tips h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #2d3748;
+    }
+    
+    .tips ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .tips li {
+      padding: 4px 0;
+      padding-left: 20px;
+      position: relative;
+    }
+    
+    .tips li:before {
+      content: "•";
+      position: absolute;
+      left: 8px;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="icon-container">
+      <i class="fas fa-folder-open"></i>
+    </div>
+    
+    <h1>文件夹授权</h1>
+    
+    <p class="description">
+      为了将对话记录同步到本地文件系统，需要授予文件夹访问权限。<br>
+      点击下方按钮选择一个用于存储对话记录的文件夹。
+    </p>
+    
+    <button id="selectFolderBtn" class="btn-primary">
+      <i class="fas fa-folder-plus"></i> 选择文件夹
+    </button>
+    
+    <div id="statusMessage" class="status-message" style="display: none;"></div>
+    
+    <div class="tips">
+      <h3><i class="fas fa-lightbulb"></i> 提示</h3>
+      <ul>
+        <li>建议选择一个空文件夹或新建文件夹</li>
+        <li>选择的文件夹将用于存储所有对话记录</li>
+        <li>避免选择系统文件夹或网络驱动器</li>
+        <li>授权完成后会自动关闭此窗口</li>
+      </ul>
+    </div>
+  </div>
+  
+  <script src="../js/folder-auth.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+# 开发文档
+doc/
+*.md
+
+# 测试文件
+test-*.html
+
+# 编辑器配置
+.cursor/
+.claude/
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+.gitignore
+Thumbs.db
+
+# 版本控制
+.git/
+.gitattributes
+
+# 临时文件
+*.log
+*.tmp
+node_modules/
+
